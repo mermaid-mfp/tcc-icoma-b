@@ -1,4 +1,4 @@
-# BoraLucrar
+ # BoraLucrar
 
 O projeto Bora Lucrar é um site voltado para ajudar vendedores ambulantes a organizar melhor suas finanças. 
 A ideia é oferecer uma ferramenta simples e acessível para registrar vendas, controlar gastos e acompanhar o lucro no dia a dia. Com isso, 
