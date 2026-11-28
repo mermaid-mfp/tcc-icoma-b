@@ -97,28 +97,56 @@
 
     </main>
 
-       </script>
-
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getAuth, GoogleAuthProvider, signInWithPopup }
             from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+        // ====== COLE AQUI OS DADOS REAIS DO FIREBASE ======
         const app = initializeApp({
-            apiKey: "SUA_WEB_API_KEY",
+            apiKey: "COLE_SUA_API_KEY_AQUI",
             authDomain: "SEU-PROJETO.firebaseapp.com",
             projectId: "SEU-PROJETO"
         });
+        // ==================================================
+
         const auth = getAuth(app);
         const provider = new GoogleAuthProvider();
 
-        const googleBtn = document.getElementById("btn-google");
+        // Mostrar / esconder senha
+        const passwordInput = document.getElementById("password");
+        const toggleButton = document.getElementById("toggle-password");
+
+        toggleButton.addEventListener("click", () => {
+            const show = passwordInput.type === "password";
+            passwordInput.type = show ? "text" : "password";
+            toggleButton.setAttribute("aria-pressed", String(show));
+            toggleButton.setAttribute("aria-label", show ? "Ocultar senha" : "Mostrar senha");
+        });
+
+        // Mensagem de erro
         const errorBox = document.getElementById("login-error");
 
         function showError(message) {
             errorBox.textContent = message;
             errorBox.hidden = false;
         }
+
+        // Login com e-mail e senha
+        document.getElementById("login-form").addEventListener("submit", (event) => {
+            errorBox.hidden = true;
+
+            const email = document.getElementById("email").value.trim();
+            const password = passwordInput.value;
+
+            if (!email || !password) {
+                event.preventDefault();
+                showError("Preencha o e-mail e a senha.");
+            }
+        });
+
+        // Login com Google
+        const googleBtn = document.getElementById("btn-google");
 
         googleBtn.addEventListener("click", async () => {
             errorBox.hidden = true;
