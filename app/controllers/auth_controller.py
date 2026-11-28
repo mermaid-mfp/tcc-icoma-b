@@ -1,6 +1,6 @@
-from flask import Blueprint, render_template, request, flash, redirect, url_for, session
+from flask import Blueprint, render_template, request, flash, redirect, url_for, session, jsonify
 from app.services.auth_service import AuthService
-from services.firebase_auth import sign_in
+from services.firebase_auth import sign_in, google_sign_in
 
 auth_bp = Blueprint('auth', __name__)
 auth_service = AuthService()
@@ -22,6 +22,23 @@ def login():
         return render_template("login/login.html", error="E-mail ou senha inválidos.")
 
     return render_template("login/login.html")
+
+
+@auth_bp.route("/auth/google", methods=["POST"])
+def google_login():
+    id_token = (request.get_json(silent=True) or {}).get("idToken")
+
+    if not id_token:
+        return jsonify(error="Token não enviado."), 400
+
+    user = google_sign_in(id_token)
+
+    if not user:
+        return jsonify(error="Não foi possível validar o login com o Google."), 401
+
+    session["user"] = user["localId"]
+    session["email"] = user["email"]
+    return jsonify(redirect=url_for("dashboard"))
 
 
 @auth_bp.route('/register', methods=['GET', 'POST'])
